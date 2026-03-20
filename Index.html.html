@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>💌</title>
+
+  <!-- Fonte bonita estilo script -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Pacifico', cursive;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      color: #ff4d6d;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 10px;
+      font-family: Arial, sans-serif; /* botões ficam mais legíveis */
+    }
+
+    #sim {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #nao {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      top: -50px;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>quer namorar comigo?</h1>
+    <button id="sim" onclick="aceitou()">Sim ❤️</button>
+    <button id="nao" onmouseover="fugir()">Não 😢</button>
+  </div>
+
+  <script>
+    function aceitou() {
+      document.body.innerHTML = "<h1 style='color:#ff4d6d; text-align:center;'>💖 Eu sabia!!! 💖</h1>";
+    }
+
+    function fugir() {
+      const botao = document.getElementById("nao");
+      const largura = window.innerWidth - botao.offsetWidth;
+      const altura = window.innerHeight - botao.offsetHeight;
+
+      const x = Math.random() * largura;
+      const y = Math.random() * altura;
+
+      botao.style.left = x + "px";
+      botao.style.top = y + "px";
+    }
+
+    function criarCoracao() {
+      const coracao = document.createElement("div");
+      coracao.classList.add("heart");
+      coracao.innerHTML = "❤️";
+
+      coracao.style.left = Math.random() * 100 + "vw";
+      coracao.style.fontSize = (Math.random() * 20 + 10) + "px";
+      coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(coracao);
+
+      setTimeout(() => {
+        coracao.remove();
+      }, 5000);
+    }
+
+    setInterval(criarCoracao, 200);
+  </script>
+
+</body>
+</html>
